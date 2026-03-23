@@ -1,0 +1,14 @@
+@Library("adapstory-jenkins-shared-lib@main") _
+
+import ru.adapstory.jenkins.Constants
+
+node {
+    stage("Test Library") {
+        echo "Library loaded successfully!"
+        echo "HARBOR_REGISTRY = " + Constants.HARBOR_REGISTRY
+        echo "GHCR_REGISTRY = " + Constants.GHCR_REGISTRY
+        echo "TRIVY_SERVER = " + Constants.TRIVY_SERVER
+        echo "Forward Proxy = " + Constants.FORWARD_PROXY
+        echo "All constants accessible - shared library works!"
+    }
+}
