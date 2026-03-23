@@ -1,0 +1,177 @@
+# Service registry for Adapstory Jenkins Shared Library.
+# Used by adapstoryPipeline to resolve service metadata.
+# Fields: name, repo, type, image, valuesFile, port, mavenDeps, serviceUrl, appName, dockerContext
+
+services:
+  # ─── Java BCs (deploy-dev pipeline) ───
+  - name: identity
+    repo: adapstory-identity
+    type: java
+    image: identity
+    valuesFile: identity-service.yaml
+    port: 8080
+    mavenDeps: true
+    serviceUrl: http://identity.env-dev.svc:8080
+
+  - name: bff-admin
+    repo: adapstory-bff-admin
+    type: java
+    image: bff-admin
+    valuesFile: bff-admin.yaml
+    port: 8080
+    mavenDeps: true
+    serviceUrl: http://bff-admin.env-dev.svc:8080
+
+  - name: bff-student
+    repo: adapstory-bff-student
+    type: java
+    image: bff-student
+    valuesFile: bff-student.yaml
+    port: 8080
+    mavenDeps: true
+    serviceUrl: http://bff-student.env-dev.svc:8080
+
+  - name: data-model-engine
+    repo: adapstory-data-model-engine
+    type: java
+    image: data-model-engine
+    valuesFile: data-model-engine.yaml
+    port: 8080
+    mavenDeps: true
+    serviceUrl: http://data-model-engine.env-dev.svc:8080
+
+  - name: multi-tenant-runtime
+    repo: adapstory-multi-tenant-runtime
+    type: java
+    image: multi-tenant-runtime
+    valuesFile: multi-tenant-runtime.yaml
+    port: 8080
+    mavenDeps: true
+    serviceUrl: http://multi-tenant-runtime.env-dev.svc:8080
+
+  - name: plugin-lifecycle
+    repo: adapstory-plugin-lifecycle
+    type: java
+    image: plugin-lifecycle
+    valuesFile: plugin-lifecycle.yaml
+    port: 8080
+    mavenDeps: true
+    serviceUrl: http://plugin-lifecycle.env-dev.svc:8080
+
+  - name: plugin-gateway
+    repo: adapstory-plugin-gateway
+    type: java
+    image: plugin-gateway
+    valuesFile: plugin-gateway.yaml
+    port: 8090
+    mavenDeps: true
+    serviceUrl: http://plugin-gateway.env-dev.svc:8090
+
+  # ─── Frontend ───
+  - name: frontend
+    repo: adapstory-frontend
+    type: frontend
+    image: frontend
+    valuesFile: frontend.yaml
+    port: 3000
+    serviceUrl: http://frontend.env-dev.svc:3000
+
+  - name: frontend-landing
+    repo: adapstory-frontend
+    type: frontend
+    image: frontend-landing
+    valuesFile: frontend-landing.yaml
+    port: 3000
+    appName: landing
+
+  - name: tg-miniapp
+    repo: adapstory-ai-lms
+    type: docker
+    image: tg-miniapp
+    valuesFile: tg-miniapp.yaml
+    dockerContext: tg_temp/tg-miniapp-main
+
+  # ─── Keycloak ───
+  - name: keycloak
+    repo: adapstory-ai-lms
+    type: keycloak
+    image: keycloak
+    valuesFile: keycloak.yaml
+    port: 8080
+
+  # ─── Libs (Maven-only, no Docker) ───
+  - name: master-pom
+    repo: adapstory-master-pom
+    type: lib
+
+  - name: shared-libs
+    repo: adapstory-shared-libs
+    type: lib
+    mavenDeps: true
+
+  # ─── Generic Docker apps (app-build pipeline) ───
+  - name: rag-service-cuda
+    repo: rag-tg-bot
+    repoOwner: Stepan5024
+    type: docker
+    image: rag-service
+    dockerfile: Dockerfile.cuda
+    resourceProfile: heavy
+
+  - name: rag-service-cpu
+    repo: rag-tg-bot
+    repoOwner: Stepan5024
+    type: docker
+    image: rag-service
+    dockerfile: Dockerfile.cpu
+    resourceProfile: light
+
+  - name: whisper-webui
+    repo: Whisper-WebUI
+    repoOwner: Stepan5024
+    type: docker
+    image: whisper-webui
+    resourceProfile: heavy
+
+  - name: nocobase
+    repo: nocobase
+    repoOwner: Stepan5024
+    type: docker
+    image: nocobase
+    dockerfile: Dockerfile.custom
+    resourceProfile: light
+
+  - name: sgr-service
+    repo: Adapstory
+    repoOwner: Stepan5024
+    type: docker
+    image: sgr-service
+    dockerfile: sgr-service/Dockerfile
+    dockerContext: sgr-service
+    valuesFile: sgr-service.yaml
+
+  - name: tg-hw-checker
+    repo: Adapstory
+    repoOwner: Stepan5024
+    type: docker
+    image: tg-hw-checker
+    dockerfile: tg-hw-checker/Dockerfile
+    dockerContext: tg-hw-checker
+    valuesFile: tg-hw-checker.yaml
+
+  - name: tg-scheduled-bot
+    repo: Adapstory
+    repoOwner: Stepan5024
+    type: docker
+    image: tg-scheduled-bot
+    dockerfile: tg-scheduled-bot/Dockerfile
+    dockerContext: tg-scheduled-bot
+    valuesFile: tg-scheduled-bot.yaml
+
+  - name: deeptutor
+    repo: DeepTutor
+    repoOwner: Stepan5024
+    type: docker
+    image: deeptutor
+    valuesFile: ../../../infra/deeptutor/values.yaml
+    resourceProfile: heavy
