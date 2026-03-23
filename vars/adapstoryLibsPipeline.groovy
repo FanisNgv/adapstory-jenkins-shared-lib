@@ -133,6 +133,3 @@ private void runLibPipeline(String lib, String repoName, boolean mavenDeps, bool
     mavenDeploy(service: lib, workDir: workDir, repoName: repoName)
 }
 
-private void adapstoryPodTemplate(Map config, Closure body) {
-    podTemplate(config, body)
-}

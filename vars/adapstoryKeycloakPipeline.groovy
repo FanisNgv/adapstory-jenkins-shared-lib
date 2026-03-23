@@ -38,7 +38,7 @@ def call(Map config = [:]) {
             stage('Run Keycloak Pipeline') {
                 steps {
                     script {
-                        podTemplate(containers: ['maven', 'node', 'kaniko', 'trivy', 'git']) {
+                        adapstoryPodTemplate(containers: ['maven', 'node', 'kaniko', 'trivy', 'git']) {
                             runKeycloakPipeline(kcBaseVersion)
                         }
                     }

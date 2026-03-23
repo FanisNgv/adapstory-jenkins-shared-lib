@@ -426,7 +426,3 @@ private String resolveServiceUrl(String service) {
     return mapping[service] ?: ''
 }
 
-// Alias for podTemplate to avoid name collision with Jenkins built-in
-private void adapstoryPodTemplate(Map config, Closure body) {
-    podTemplate(config, body)
-}
