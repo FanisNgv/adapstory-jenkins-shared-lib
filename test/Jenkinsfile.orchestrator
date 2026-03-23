@@ -1,0 +1,3 @@
+@Library("adapstory-jenkins-shared-lib@main") _
+
+adapstoryOrchestrator()
