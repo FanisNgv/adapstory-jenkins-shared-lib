@@ -91,66 +91,87 @@ spec:
             }
 
             // Phase 2: Backend (sequential — K3s single-node)
+            // Each service wrapped in catchError: failure of one does NOT block the rest
             stage('Phase 2: Backend') {
                 stages {
                     stage('identity') {
                         when { expression { params.BUILD_IDENTITY } }
-                        steps { script { callDeployDev('adapstory-identity') } }
+                        steps { catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                            script { callDeployDev('adapstory-identity') }
+                        } }
                     }
                     stage('data-model-engine') {
                         when { expression { params.BUILD_DATA_MODEL_ENGINE } }
-                        steps { script { callDeployDev('adapstory-data-model-engine') } }
+                        steps { catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                            script { callDeployDev('adapstory-data-model-engine') }
+                        } }
                     }
                     stage('multi-tenant-runtime') {
                         when { expression { params.BUILD_MULTI_TENANT_RUNTIME } }
-                        steps { script { callDeployDev('adapstory-multi-tenant-runtime') } }
+                        steps { catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                            script { callDeployDev('adapstory-multi-tenant-runtime') }
+                        } }
                     }
                     stage('plugin-lifecycle') {
                         when { expression { params.BUILD_PLUGIN_LIFECYCLE } }
-                        steps { script { callDeployDev('adapstory-plugin-lifecycle') } }
+                        steps { catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                            script { callDeployDev('adapstory-plugin-lifecycle') }
+                        } }
                     }
                     stage('plugin-gateway') {
                         when { expression { params.BUILD_PLUGIN_GATEWAY } }
-                        steps { script { callDeployDev('adapstory-plugin-gateway') } }
+                        steps { catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                            script { callDeployDev('adapstory-plugin-gateway') }
+                        } }
                     }
                     stage('bff-admin') {
                         when { expression { params.BUILD_BFF_ADMIN } }
-                        steps { script { callDeployDev('adapstory-bff-admin') } }
+                        steps { catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                            script { callDeployDev('adapstory-bff-admin') }
+                        } }
                     }
                     stage('bff-student') {
                         when { expression { params.BUILD_BFF_STUDENT } }
-                        steps { script { callDeployDev('adapstory-bff-student') } }
+                        steps { catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                            script { callDeployDev('adapstory-bff-student') }
+                        } }
                     }
                 }
             }
 
-            // Phase 3: Frontend
+            // Phase 3: Frontend (each non-blocking)
             stage('Phase 3: Frontend') {
                 stages {
                     stage('frontend-student') {
                         when { expression { params.BUILD_FRONTEND_STUDENT } }
-                        steps { script { callJob('adapstory-frontend', [
-                            string(name: 'APP_NAME', value: 'student'),
-                            string(name: 'GIT_BRANCH', value: params.GIT_BRANCH)
-                        ]) } }
+                        steps { catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                            script { callJob('adapstory-frontend', [
+                                string(name: 'APP_NAME', value: 'student'),
+                                string(name: 'GIT_BRANCH', value: params.GIT_BRANCH)
+                            ]) }
+                        } }
                     }
                     stage('frontend-admin') {
                         when { expression { params.BUILD_FRONTEND_ADMIN } }
-                        steps { script { callJob('adapstory-frontend', [
-                            string(name: 'APP_NAME', value: 'admin'),
-                            string(name: 'GIT_BRANCH', value: params.GIT_BRANCH)
-                        ]) } }
+                        steps { catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                            script { callJob('adapstory-frontend', [
+                                string(name: 'APP_NAME', value: 'admin'),
+                                string(name: 'GIT_BRANCH', value: params.GIT_BRANCH)
+                            ]) }
+                        } }
                     }
                     stage('landing') {
                         when { expression { params.BUILD_LANDING } }
-                        steps { script { callJob('landing-build', [
-                            string(name: 'GIT_BRANCH', value: params.GIT_BRANCH)
-                        ]) } }
+                        steps { catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                            script { callJob('landing-build', [
+                                string(name: 'GIT_BRANCH', value: params.GIT_BRANCH)
+                            ]) }
+                        } }
                     }
                 }
             }
 
-            // Phase 4: Keycloak
+            // Phase 4: Keycloak (non-blocking)
             stage('Phase 4: Keycloak') {
                 when { expression { params.BUILD_KEYCLOAK } }
                 steps {
