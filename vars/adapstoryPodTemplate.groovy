@@ -39,6 +39,7 @@ private String buildPodYaml(List containers, String resourceProfile) {
     def needsM2Cache = false
     def needsDindStorage = false
     def needsNpmCache = false
+    def needsUvCache = false
 
     for (c in containers) {
         switch (c) {
@@ -162,6 +163,27 @@ ${proxyEnv}
       limits:   { cpu: "2", memory: "2Gi" }"""
                 break
 
+            case 'python':
+                needsUvCache = true
+                containerDefs << """
+  - name: python
+    image: python:3.12-slim
+    command: ["sleep"]
+    args: ["infinity"]
+    resources:
+      requests: { cpu: "200m", memory: "512Mi" }
+      limits:   { cpu: "2", memory: "4Gi" }
+    env:
+${proxyEnv}
+    - name: UV_INDEX_URL
+      value: "http://nexus.nexus.svc:8081/repository/pypi-group/simple"
+    - name: UV_CACHE_DIR
+      value: "/uv-cache"
+    volumeMounts:
+    - name: uv-cache
+      mountPath: /uv-cache"""
+                break
+
             case 'node':
                 needsNpmCache = true
                 containerDefs << """
@@ -237,6 +259,11 @@ ${proxyEnv}
   - name: npm-cache
     persistentVolumeClaim:
       claimName: npm-cache-shared"""
+    }
+    if (needsUvCache) {
+        volumes << """
+  - name: uv-cache
+    emptyDir: {}"""
     }
 
     return """apiVersion: v1

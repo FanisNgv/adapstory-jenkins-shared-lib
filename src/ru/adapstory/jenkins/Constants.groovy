@@ -59,4 +59,5 @@ class Constants {
     static final int TIMEOUT_DOCKER_BUILD = 30
     static final int TIMEOUT_ORCHESTRATOR = 240
     static final int TIMEOUT_DB_MANAGEMENT = 30
+    static final int TIMEOUT_PYTHON_BUILD = 120  // uv sync pulls large ML deps (torch/CUDA ~2GB via Nexus)
 }
